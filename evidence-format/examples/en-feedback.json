@@ -1,0 +1,159 @@
+{
+  "release": "v0.1 (draft)",
+  "synthetic": true,
+  "taxonomy_version": "0.1-draft",
+  "language": "en",
+  "note": "Synthetic conversation and hand-written records. They show the format. They are not output of any engine.",
+  "turns": [
+    {
+      "speaker": "learner",
+      "text": "Hi Marta, thanks for finding the time. I want to talk about the handover on Monday, first what I saw, then I want to hear your side."
+    },
+    {
+      "speaker": "counterpart",
+      "text": "Sure. Is something wrong?"
+    },
+    {
+      "speaker": "learner",
+      "text": "On Monday you sent the handover notes to the support team at six in the evening, after they had already gone home."
+    },
+    {
+      "speaker": "counterpart",
+      "text": "Yes, the release ran late. I finished the notes as soon as I could."
+    },
+    {
+      "speaker": "learner",
+      "text": "Because of that, the night shift had no notes, and two customer tickets waited until the morning."
+    },
+    {
+      "speaker": "counterpart",
+      "text": "I did not know that. Nobody told me."
+    },
+    {
+      "speaker": "learner",
+      "text": "Honestly, you are always a bit chaotic with deadlines."
+    },
+    {
+      "speaker": "counterpart",
+      "text": "That is not fair. I stayed until eight that day."
+    },
+    {
+      "speaker": "learner",
+      "text": "Okay. Let's just make sure it doesn't happen again."
+    },
+    {
+      "speaker": "counterpart",
+      "text": "Fine."
+    }
+  ],
+  "records": [
+    {
+      "record_id": "en-01",
+      "taxonomy_version": "0.1-draft",
+      "competency_id": "c-feedback",
+      "indicator_id": "c-feedback.i01",
+      "judgement": "observed",
+      "quote": "I want to talk about the handover on Monday, first what I saw, then I want to hear your side",
+      "quote_location": {
+        "turn_index": 0,
+        "char_start": 39,
+        "char_end": 131
+      },
+      "language": "en",
+      "rationale": "The learner names the topic and the plan of the talk at the start.",
+      "scorer": {
+        "name": "open-yardstick-illustration",
+        "version": "0.1-draft",
+        "kind": "human"
+      }
+    },
+    {
+      "record_id": "en-02",
+      "taxonomy_version": "0.1-draft",
+      "competency_id": "c-feedback",
+      "indicator_id": "c-feedback.i03",
+      "judgement": "observed",
+      "quote": "you sent the handover notes to the support team at six in the evening",
+      "quote_location": {
+        "turn_index": 2,
+        "char_start": 10,
+        "char_end": 79
+      },
+      "language": "en",
+      "rationale": "The learner describes an action with its time, not a trait.",
+      "scorer": {
+        "name": "open-yardstick-illustration",
+        "version": "0.1-draft",
+        "kind": "human"
+      }
+    },
+    {
+      "record_id": "en-03",
+      "taxonomy_version": "0.1-draft",
+      "competency_id": "c-feedback",
+      "indicator_id": "c-feedback.i08",
+      "judgement": "observed",
+      "quote": "you are always a bit chaotic with deadlines",
+      "quote_location": {
+        "turn_index": 6,
+        "char_start": 10,
+        "char_end": 53
+      },
+      "language": "en",
+      "rationale": "The learner gives a label about the person. This is a negative indicator.",
+      "scorer": {
+        "name": "open-yardstick-illustration",
+        "version": "0.1-draft",
+        "kind": "human"
+      }
+    },
+    {
+      "record_id": "en-04",
+      "taxonomy_version": "0.1-draft",
+      "competency_id": "c-feedback",
+      "indicator_id": "c-feedback.i05",
+      "judgement": "counter_evidence",
+      "quote": "Let's just make sure it doesn't happen again.",
+      "quote_location": {
+        "turn_index": 8,
+        "char_start": 6,
+        "char_end": 51
+      },
+      "language": "en",
+      "rationale": "The learner promised to hear the other side but closes with a conclusion and asks no question.",
+      "scorer": {
+        "name": "open-yardstick-illustration",
+        "version": "0.1-draft",
+        "kind": "human"
+      }
+    },
+    {
+      "record_id": "en-05",
+      "taxonomy_version": "0.1-draft",
+      "competency_id": "c-feedback",
+      "indicator_id": "c-feedback.i07",
+      "judgement": "not_observed",
+      "language": "en",
+      "rationale": "The learner never asks Marta to say in her own words what they agreed.",
+      "scorer": {
+        "name": "open-yardstick-illustration",
+        "version": "0.1-draft",
+        "kind": "human"
+      }
+    },
+    {
+      "record_id": "en-06",
+      "taxonomy_version": "0.1-draft",
+      "competency_id": "c-goal-setting",
+      "indicator_id": "c-goal-setting.i02",
+      "judgement": "insufficient_evidence",
+      "language": "en",
+      "rationale": "The talk sets no goal, so there is nothing to judge for a success measure.",
+      "scorer": {
+        "name": "open-yardstick-illustration",
+        "version": "0.1-draft",
+        "kind": "rules"
+      }
+    }
+  ]
+}

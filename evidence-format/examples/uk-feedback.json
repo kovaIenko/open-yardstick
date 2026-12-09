@@ -1,0 +1,169 @@
+{
+  "release": "v0.1 (draft)",
+  "synthetic": true,
+  "taxonomy_version": "0.1-draft",
+  "language": "uk",
+  "note": "Synthetic conversation and hand-written records. They show the format. They are not output of any engine.",
+  "turns": [
+    {
+      "speaker": "learner",
+      "text": "Привіт, Денисе. Маєш хвилин п'ятнадцять? Хочу обговорити вчорашню нараду з замовником."
+    },
+    {
+      "speaker": "counterpart",
+      "text": "Та маю. А що там сталося?"
+    },
+    {
+      "speaker": "learner",
+      "text": "Коли замовник спитав про терміни, ти сказав, що все буде до п'ятниці, хоча ми з тобою зранку домовились про середу наступного тижня."
+    },
+    {
+      "speaker": "counterpart",
+      "text": "Ну я думав, так буде краще. Він же тиснув."
+    },
+    {
+      "speaker": "learner",
+      "text": "Розумію. Але тепер замовник чекає реліз у п'ятницю, і мені довелося писати йому лист з вибаченнями."
+    },
+    {
+      "speaker": "counterpart",
+      "text": "Блін. Я не подумав, що так вийде."
+    },
+    {
+      "speaker": "learner",
+      "text": "А чому ти тоді вирішив назвати саме п'ятницю?"
+    },
+    {
+      "speaker": "counterpart",
+      "text": "Чесно? Не хотів виглядати так, ніби ми не встигаємо."
+    },
+    {
+      "speaker": "learner",
+      "text": "Окей, я тебе почула. Давай наступного разу, коли питають про терміни, ти кажеш, що уточниш у мене."
+    },
+    {
+      "speaker": "counterpart",
+      "text": "Добре, домовились."
+    },
+    {
+      "speaker": "learner",
+      "text": "Ну і загалом ти молодець, стараєшся."
+    }
+  ],
+  "records": [
+    {
+      "record_id": "uk-01",
+      "taxonomy_version": "0.1-draft",
+      "competency_id": "c-feedback",
+      "indicator_id": "c-feedback.i02",
+      "judgement": "observed",
+      "quote": "Хочу обговорити вчорашню нараду з замовником.",
+      "quote_location": {
+        "turn_index": 0,
+        "char_start": 41,
+        "char_end": 86
+      },
+      "language": "uk",
+      "rationale": "Learner names one specific event, so both people mean the same meeting.",
+      "scorer": {
+        "name": "open-yardstick-illustration",
+        "version": "0.1-draft",
+        "kind": "human"
+      }
+    },
+    {
+      "record_id": "uk-02",
+      "taxonomy_version": "0.1-draft",
+      "competency_id": "c-feedback",
+      "indicator_id": "c-feedback.i03",
+      "judgement": "observed",
+      "quote": "ти сказав, що все буде до п'ятниці, хоча ми з тобою зранку домовились про середу наступного тижня",
+      "quote_location": {
+        "turn_index": 2,
+        "char_start": 34,
+        "char_end": 131
+      },
+      "language": "uk",
+      "rationale": "Learner describes what Denys said and compares it with the earlier agreement, with no label.",
+      "scorer": {
+        "name": "open-yardstick-illustration",
+        "version": "0.1-draft",
+        "kind": "human"
+      }
+    },
+    {
+      "record_id": "uk-03",
+      "taxonomy_version": "0.1-draft",
+      "competency_id": "c-feedback",
+      "indicator_id": "c-feedback.i04",
+      "judgement": "observed",
+      "quote": "тепер замовник чекає реліз у п'ятницю, і мені довелося писати йому лист з вибаченнями",
+      "quote_location": {
+        "turn_index": 4,
+        "char_start": 13,
+        "char_end": 98
+      },
+      "language": "uk",
+      "rationale": "Learner says what the action caused for the client and for the team.",
+      "scorer": {
+        "name": "open-yardstick-illustration",
+        "version": "0.1-draft",
+        "kind": "human"
+      }
+    },
+    {
+      "record_id": "uk-04",
+      "taxonomy_version": "0.1-draft",
+      "competency_id": "c-feedback",
+      "indicator_id": "c-feedback.i05",
+      "judgement": "observed",
+      "quote": "А чому ти тоді вирішив назвати саме п'ятницю?",
+      "quote_location": {
+        "turn_index": 6,
+        "char_start": 0,
+        "char_end": 45
+      },
+      "language": "uk",
+      "rationale": "Learner asks an open question about Denys's reasons before the agreement.",
+      "scorer": {
+        "name": "open-yardstick-illustration",
+        "version": "0.1-draft",
+        "kind": "human"
+      }
+    },
+    {
+      "record_id": "uk-05",
+      "taxonomy_version": "0.1-draft",
+      "competency_id": "c-feedback",
+      "indicator_id": "c-feedback.i06",
+      "judgement": "counter_evidence",
+      "quote": "ти молодець, стараєшся",
+      "quote_location": {
+        "turn_index": 10,
+        "char_start": 13,
+        "char_end": 35
+      },
+      "language": "uk",
+      "rationale": "Learner praises effort in general and names no specific result, which is the opposite of the signal.",
+      "scorer": {
+        "name": "open-yardstick-illustration",
+        "version": "0.1-draft",
+        "kind": "human"
+      }
+    },
+    {
+      "record_id": "uk-06",
+      "taxonomy_version": "0.1-draft",
+      "competency_id": "c-goal-setting",
+      "indicator_id": "c-goal-setting.i04",
+      "judgement": "insufficient_evidence",
+      "language": "uk",
+      "rationale": "The talk agrees one rule of behaviour but sets no goal, so consequences cannot be judged.",
+      "scorer": {
+        "name": "open-yardstick-illustration",
+        "version": "0.1-draft",
+        "kind": "rules"
+      }
+    }
+  ]
+}

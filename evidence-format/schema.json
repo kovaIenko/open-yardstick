@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kovaIenko/open-yardstick/evidence-format/schema.json",
+  "title": "Open Yardstick example file, v0.1 (draft)",
+  "description": "A synthetic conversation and the evidence records about it. Release v0.1 (draft). Licence: Apache-2.0.",
+  "type": "object",
+  "required": ["synthetic", "taxonomy_version", "language", "turns", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "release": { "type": "string" },
+    "synthetic": { "const": true },
+    "taxonomy_version": { "type": "string", "minLength": 1 },
+    "language": { "$ref": "#/$defs/language" },
+    "note": { "type": "string" },
+    "turns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["speaker", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "speaker": { "enum": ["learner", "counterpart"] },
+          "text": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/record" }
+    }
+  },
+  "$defs": {
+    "language": { "enum": ["uk", "en"] },
+    "record": {
+      "title": "Evidence record",
+      "description": "One judgement about one indicator. No quote, no judgement.",
+      "type": "object",
+      "required": [
+        "record_id",
+        "taxonomy_version",
+        "competency_id",
+        "indicator_id",
+        "judgement",
+        "language",
+        "rationale",
+        "scorer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_id": { "type": "string", "minLength": 1 },
+        "taxonomy_version": { "type": "string", "minLength": 1 },
+        "competency_id": { "type": "string", "pattern": "^c-[a-z0-9-]+$" },
+        "indicator_id": { "type": "string", "pattern": "^c-[a-z0-9-]+\\.i[0-9]{2}$" },
+        "judgement": {
+          "enum": ["observed", "counter_evidence", "not_observed", "insufficient_evidence"]
+        },
+        "quote": { "type": "string" },
+        "quote_location": {
+          "type": "object",
+          "required": ["turn_index", "char_start", "char_end"],
+          "additionalProperties": false,
+          "properties": {
+            "turn_index": { "type": "integer", "minimum": 0 },
+            "char_start": { "type": "integer", "minimum": 0 },
+            "char_end": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "language": { "$ref": "#/$defs/language" },
+        "rationale": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "scorer": {
+          "type": "object",
+          "required": ["name", "version", "kind"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 },
+            "kind": { "enum": ["llm", "classifier", "rules", "human"] }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "judgement": { "enum": ["observed", "counter_evidence"] } }
+          },
+          "then": {
+            "required": ["quote", "quote_location"],
+            "properties": { "quote": { "type": "string", "minLength": 1 } }
+          }
+        }
+      ]
+    }
+  }
+}
