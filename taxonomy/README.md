@@ -6,11 +6,11 @@ The file `competencies.yaml` lists six competencies of workplace conversation. T
 
 ## Competency
 
-A competency is one skill of conversation, for example "giving feedback". Each competency has a stable `id` (`c-<slug>`), a name, a plain definition, and the public method that it follows, for example SBI for feedback.
+A competency is one skill of conversation, for example "giving feedback". Each competency has a stable `id` (`c-<slug>`), a name and a plain definition in English and Ukrainian, and the public method that it follows, for example SBI for feedback.
 
 ## Indicator
 
-An indicator is one signal that a person can show in what they say. Each indicator has a stable `id` (`c-<slug>.i<nn>`), a `signal`, a `polarity` and two synthetic example sentences, one in English and one in Ukrainian.
+An indicator is one signal that a person can show in what they say. Each indicator has a stable `id` (`c-<slug>.i<nn>`), a `signal` (`signal_uk` in Ukrainian), a `polarity` and two synthetic example sentences.
 
 - A `positive` indicator is a move that the method asks for.
 - A `negative` indicator is a move that works against the method.

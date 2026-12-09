@@ -18,7 +18,7 @@ RULES
    - "insufficient_evidence": there was no clear chance, or the transcript gives too little to judge.
 2. For "observed" and "counter_evidence", copy the words of L exactly, character by character, from one turn of L, and give the index of that turn. Do not correct, shorten inside, translate or join two turns. Copy at least a few words, not one word.
 3. If you cannot quote, you cannot use "observed" or "counter_evidence".
-4. A negative indicator is "observed" when L makes that move.
+4. A negative indicator describes a harmful move. If L makes that move, the judgement is "observed", not "counter_evidence". Use "counter_evidence" for a negative indicator only when a line of L clearly avoids the move where it was likely.
 5. Do not judge the length of a line, its politeness or its style, unless the signal asks for it.
 6. Write each rationale in one or two short sentences in {{language}}.
 

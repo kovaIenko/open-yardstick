@@ -23,7 +23,7 @@ AI tools now score how people give feedback, set goals and handle conflict at wo
 | [Taxonomy](taxonomy/) | Six competencies of workplace conversation and 35 observable indicators, with synthetic examples in English and Ukrainian. |
 | [Evidence format](evidence-format/) | A JSON Schema for one evidence record: indicator, judgement, exact quote, quote location, rationale, scorer. Two synthetic example files. |
 | [Validator](tools/validate.py) | Checks a file against the schema and the taxonomy, and checks every quote character by character. |
-| [Baseline demo](demo/) | A browser page. A model that you choose finds the evidence, and open rules check every quote. It runs in your browser with your own key. |
+| [Baseline demo](demo/) | A browser page in Ukrainian and English. A model that you choose finds the evidence, and open rules check every quote. It runs in your browser with your own key. |
 | [How a decision is made](docs/how-a-decision-is-made.md) | The six stages of the SoftTrainer engine, the kind of model at each stage, and what each stage does. |
 | [Risk controls](docs/risk-controls.md) | Each risk, its control, and what the control cannot catch. Also the risks with no control yet. |
 | [Limitations](docs/limitations.md) | What is not validated, and the known failures of the engine. |
