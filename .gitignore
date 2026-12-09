@@ -1,0 +1,6 @@
+_review/
+.superpowers/
+__pycache__/
+.venv/
+.pytest_cache/
+*.pyc
