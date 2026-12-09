@@ -27,7 +27,7 @@ checked cards -> [6 text rules] -> the report that the person sees
 
 ## 3. Task credit
 
-- In: one learner line, the lines before it, and the parts of the learner's task (for example "name the deadline").
+- In: one learner line, the earlier lines of the conversation, and the parts of the learner's task (for example "name the deadline").
 - Does: a model names the parts that the line states and quotes the learner's words for each part. A rule accepts a part only when it finds the quoted words in that line. Other rules refuse a credit, for example for a bare "yes" to a plan that only the character said.
 - Out: the credited parts, each with its quote and turn. Model kind: LLM, then rules. Vendor: OpenAI, GPT family.
 

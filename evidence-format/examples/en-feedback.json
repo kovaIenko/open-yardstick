@@ -43,7 +43,7 @@
     },
     {
       "speaker": "counterpart",
-      "text": "Fine."
+      "text": "Fine, if you say so."
     }
   ],
   "records": [
@@ -60,7 +60,7 @@
         "char_end": 131
       },
       "language": "en",
-      "rationale": "The learner names the topic and the plan of the talk at the start.",
+      "rationale": "The learner opens with the topic and the order of the talk.",
       "scorer": {
         "name": "open-yardstick-illustration",
         "version": "0.1-draft",

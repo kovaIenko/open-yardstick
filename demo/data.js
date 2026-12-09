@@ -35,7 +35,7 @@ window.OY_DATA = {
      },
      {
       "id": "c-feedback.i03",
-      "signal": "The speaker describes what the other person did or said, as actions, not as traits.",
+      "signal": "The speaker describes concrete actions or words of the colleague, not traits.",
       "signal_uk": "Людина описує, що інший зробив чи сказав, як дії, а не як риси характеру.",
       "polarity": "positive",
       "example": "You answered the client's question about the price before I finished the slide.",
@@ -51,7 +51,7 @@ window.OY_DATA = {
      },
      {
       "id": "c-feedback.i05",
-      "signal": "The speaker asks an open question about the other person's view before any conclusion.",
+      "signal": "Before any conclusion, the speaker asks an open question that invites the colleague's own account.",
       "signal_uk": "До будь-якого висновку людина ставить відкрите питання про погляд іншого.",
       "polarity": "positive",
       "example": "How did that moment look from your side?",
@@ -101,7 +101,7 @@ window.OY_DATA = {
      },
      {
       "id": "c-goal-setting.i02",
-      "signal": "The speaker states how both sides will see that it worked, with a number or a clear threshold.",
+      "signal": "The speaker states a check for success: a number or a clear threshold.",
       "signal_uk": "Людина каже, за чим обидві сторони побачать, що вийшло, з числом або чіткою межею.",
       "polarity": "positive",
       "example": "Success is no more than one reopened ticket per sprint.",
@@ -117,7 +117,7 @@ window.OY_DATA = {
      },
      {
       "id": "c-goal-setting.i04",
-      "signal": "The speaker says what happens if nothing improves, and when the result will be judged.",
+      "signal": "The speaker says what follows if nothing improves, and the date of the final check.",
       "signal_uk": "Людина каже, що буде, якщо нічого не покращиться, і коли оцінять результат.",
       "polarity": "positive",
       "example": "If it does not change by the end of March, we move you off the release duty.",
@@ -159,7 +159,7 @@ window.OY_DATA = {
      },
      {
       "id": "c-task-setting.i02",
-      "signal": "The speaker says what exactly to do and what counts as done.",
+      "signal": "The speaker defines the work and the condition for calling it finished.",
       "signal_uk": "Людина каже, що саме зробити і що вважати готовим.",
       "polarity": "positive",
       "example": "Done means every payment error has a code and a line in the runbook.",
@@ -167,7 +167,7 @@ window.OY_DATA = {
      },
      {
       "id": "c-task-setting.i03",
-      "signal": "The speaker names the help, access or time that comes with the task, and from whom.",
+      "signal": "The speaker names the help, access or time that the person gets, and who gives it.",
       "signal_uk": "Людина називає допомогу, доступи чи час до задачі і від кого вони.",
       "polarity": "positive",
       "example": "Andrii will give you read access to the logs today.",
@@ -233,7 +233,7 @@ window.OY_DATA = {
      },
      {
       "id": "c-coaching.i04",
-      "signal": "The speaker gets an agreed first step, with who does it and when it starts.",
+      "signal": "The speaker closes with a first step that both accept: the owner and the start date.",
       "signal_uk": "Людина отримує узгоджений перший крок: хто робить і коли починає.",
       "polarity": "positive",
       "example": "So what is your first step, and when do you start?",
@@ -267,15 +267,15 @@ window.OY_DATA = {
      },
      {
       "id": "c-negotiation.i02",
-      "signal": "The speaker asks what is behind the other side's demand and states the reasons on their own side.",
-      "signal_uk": "Людина питає, що стоїть за вимогою іншої сторони, і пояснює причини своєї.",
+      "signal": "The speaker asks about the need under the other side's position and explains the reasons on their own side.",
+      "signal_uk": "Людина з'ясовує потребу під позицією іншої сторони і пояснює власні причини.",
       "polarity": "positive",
       "example": "What do you need the discount for, is it this year's budget?",
       "example_uk": "Для чого вам знижка, це питання бюджету цього року?"
      },
      {
       "id": "c-negotiation.i03",
-      "signal": "The speaker puts forward more than one option that could work for both sides before choosing one.",
+      "signal": "The speaker offers two or more options with gains for both sides before they pick one.",
       "signal_uk": "Людина пропонує більше одного варіанта, вигідного обом, перш ніж обрати.",
       "polarity": "positive",
       "example": "We could split the payment, or keep the price and add two training days.",
@@ -283,7 +283,7 @@ window.OY_DATA = {
      },
      {
       "id": "c-negotiation.i04",
-      "signal": "The speaker proposes a standard that both sides can accept, such as a market rate or a written rule.",
+      "signal": "The speaker proposes a fair measure to decide by, for example a market rate or a written rule.",
       "signal_uk": "Людина пропонує мірило, яке приймуть обидві сторони: ринкову ставку чи письмове правило.",
       "polarity": "positive",
       "example": "Let's use the rate in the framework contract as the base.",
@@ -391,7 +391,7 @@ window.OY_DATA = {
    },
    {
     "speaker": "counterpart",
-    "text": "Fine."
+    "text": "Fine, if you say so."
    }
   ],
   "uk": [
@@ -433,7 +433,7 @@ window.OY_DATA = {
    },
    {
     "speaker": "counterpart",
-    "text": "Добре, домовились."
+    "text": "Окей. Наступного разу спершу напишу тобі."
    },
    {
     "speaker": "learner",
