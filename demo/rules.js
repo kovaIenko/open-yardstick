@@ -19,6 +19,7 @@
   function parseTranscript(text) {
     const turns = [];
     const errors = [];
+    const problems = [];
     String(text || "").split(/\r?\n/).forEach(function (raw, n) {
       const line = raw.trim();
       if (!line) return;
@@ -33,12 +34,14 @@
         turns[turns.length - 1].text += " " + line;
       } else {
         errors.push("Line " + (n + 1) + " has no speaker. Start it with L: or C:.");
+        problems.push({ code: "no_speaker", line: n + 1 });
       }
     });
     if (!turns.some(function (t) { return t.speaker === "learner"; })) {
       errors.push("The transcript has no learner line (L:).");
+      problems.push({ code: "no_learner" });
     }
-    return { turns: turns, errors: errors };
+    return { turns: turns, errors: errors, problems: problems };
   }
 
   function buildPrompt(template, competency, turns, language) {
@@ -82,13 +85,24 @@
 
   // Check the model's records against the taxonomy and the transcript.
   // Return one record for each indicator of the competency, and a log of every rule that acted.
+  // What a judgement means for the person: a positive move made, or a negative move avoided, went well.
+  function effectOf(record, polarity) {
+    const j = record.judgement;
+    if (j === "observed") return polarity === "negative" ? "to_watch" : "went_well";
+    if (j === "counter_evidence") return polarity === "negative" ? "went_well" : "to_watch";
+    return j;
+  }
+
   function applyRules(modelText, competency, turns, language, taxonomyVersion, scorer) {
     const log = [];
+    const events = [];
+    const note = function (code, indicator, extra) { events.push(Object.assign({ code: code, indicator: indicator }, extra || {})); };
     let answer;
     try {
       answer = typeof modelText === "string" ? parseModelJson(modelText) : modelText;
     } catch (err) {
       log.push("The model answer is not valid JSON: " + err.message);
+      note("bad_json", null);
       answer = { records: [] };
     }
     const raw = Array.isArray(answer && answer.records) ? answer.records : [];
@@ -98,10 +112,12 @@
       const id = r && r.indicator_id;
       if (!known.has(id)) {
         log.push("Dropped a record with an unknown indicator_id " + JSON.stringify(id) + ".");
+        note("unknown_indicator", String(id));
         return;
       }
       if (byIndicator.has(id)) {
         log.push(id + ": the model gave more than one record. The rule keeps the first.");
+        note("duplicate", id);
         return;
       }
       byIndicator.set(id, r);
@@ -122,6 +138,7 @@
       if (!r) {
         record.rationale = "The model gave no record for this indicator.";
         log.push(indicator.id + ": no record from the model. Rule: insufficient_evidence.");
+        note("no_record", indicator.id);
         return record;
       }
       const rationale = String(r.rationale || "").trim();
@@ -131,6 +148,7 @@
       };
       if (JUDGEMENTS.indexOf(r.judgement) < 0) {
         log.push(indicator.id + ": unknown judgement " + JSON.stringify(r.judgement) + ". Rule: insufficient_evidence.");
+        note("unknown_judgement", indicator.id, { said: rationale });
         refuse("the judgement is not one of the four allowed values.");
         return record;
       }
@@ -141,27 +159,30 @@
       const quote = String(r.quote || "");
       if (!quote.trim()) {
         log.push(indicator.id + ": " + r.judgement + " with no quote. No quote, no judgement. Rule: insufficient_evidence.");
+        note("no_quote", indicator.id, { said: rationale });
         refuse("no quote, no judgement.");
         return record;
       }
       const hit = findQuote(quote, r.turn_index, turns);
       if (!hit) {
         log.push(indicator.id + ": quote not found in any learner line. Rule: insufficient_evidence. Quote: " + JSON.stringify(quote));
+        note("quote_not_found", indicator.id, { said: rationale, quote: quote });
         refuse("the quote is not in any learner line, so there is no judgement.");
         return record;
       }
       if (hit.moved) {
         log.push(indicator.id + ": the quote is in learner turn " + hit.location.turn_index + ", not in turn " + r.turn_index + ". Rule: location corrected.");
+        note("moved", indicator.id, { from: r.turn_index, to: hit.location.turn_index });
       }
       record.judgement = r.judgement;
       record.quote = quote;
       record.quote_location = hit.location;
       return record;
     });
-    return { records: records, log: log };
+    return { records: records, log: log, events: events };
   }
 
-  const api = { parseTranscript: parseTranscript, buildPrompt: buildPrompt, parseModelJson: parseModelJson, applyRules: applyRules };
+  const api = { parseTranscript: parseTranscript, buildPrompt: buildPrompt, parseModelJson: parseModelJson, applyRules: applyRules, effectOf: effectOf };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.OYRules = api;
 })(typeof window !== "undefined" ? window : globalThis);

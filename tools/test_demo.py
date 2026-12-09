@@ -33,7 +33,7 @@ const competency = data.taxonomy.competencies.find(c => c.id === {json.dumps(com
 const parsed = R.parseTranscript({json.dumps(transcript)});
 const out = R.applyRules({json.dumps(json.dumps(model_output))}, competency, parsed.turns, {json.dumps(language)},
   data.taxonomy.version, {{name: "test", version: "0", kind: "llm"}});
-process.stdout.write(JSON.stringify({{turns: parsed.turns, records: out.records, log: out.log}}));
+process.stdout.write(JSON.stringify({{turns: parsed.turns, records: out.records, log: out.log, events: out.events}}));
 """
     result = subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True)
     return json.loads(result.stdout)
@@ -160,3 +160,27 @@ def test_answers_are_read_from_each_provider_shape():
     assert _node('P.readAnswer("anthropic", {content: [{type: "thinking", thinking: ""}, {type: "text", text: "B"}]})') == "B"
     assert _node('P.readAnswer("gemini", {candidates: [{content: {parts: [{text: "C"}, {text: "D"}]}}]})') == "CD"
     assert _node('P.readModels("gemini", {models: [{name: "models/g-1", supportedGenerationMethods: ["generateContent"]}, {name: "models/e-1", supportedGenerationMethods: ["embedContent"]}]})') == ["g-1"]
+
+
+@needs_node
+def test_effect_groups_follow_polarity():
+    script = f"""
+const R = require({json.dumps(str(RULES))});
+process.stdout.write(JSON.stringify([
+  R.effectOf({{judgement: "observed"}}, "positive"), R.effectOf({{judgement: "observed"}}, "negative"),
+  R.effectOf({{judgement: "counter_evidence"}}, "positive"), R.effectOf({{judgement: "counter_evidence"}}, "negative"),
+  R.effectOf({{judgement: "not_observed"}}, "positive"), R.effectOf({{judgement: "insufficient_evidence"}}, "negative")]));
+"""
+    out = json.loads(subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True).stdout)
+    assert out == ["went_well", "to_watch", "to_watch", "went_well", "not_observed", "insufficient_evidence"]
+
+
+@needs_node
+def test_rules_report_structured_events():
+    out = _run_rules(
+        {"records": [{"indicator_id": "c-feedback.i03", "judgement": "observed", "turn_index": 2,
+                      "quote": "not in the transcript", "rationale": "x"}]},
+        TRANSCRIPT,
+    )
+    event = next(e for e in out["events"] if e["indicator"] == "c-feedback.i03")
+    assert event["code"] == "quote_not_found" and event["said"] == "x"

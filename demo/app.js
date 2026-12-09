@@ -11,7 +11,9 @@
   const KEY_PREFIX = "open-yardstick-key-";
   const PROVIDER_NAME = "open-yardstick-provider";
   const LANG_NAME = "open-yardstick-ui-language";
-  const ORDER = ["observed", "counter_evidence", "not_observed", "insufficient_evidence"];
+  const ORDER = ["went_well", "to_watch", "not_observed", "insufficient_evidence"];
+  const CHIP = { went_well: "observed", to_watch: "counter_evidence", not_observed: "not_observed", insufficient_evidence: "insufficient_evidence" };
+  const REFUSED = ["quote_not_found", "no_quote", "unknown_judgement"];
   const $ = function (id) { return document.getElementById(id); };
 
   // First visit: the browser's language list decides. A manual switch is remembered.
@@ -23,7 +25,7 @@
 
   function t(key, vars) {
     let value = (TEXT[ui] && TEXT[ui][key]) || TEXT.en[key] || key;
-    Object.keys(vars || {}).forEach(function (k) { value = value.replace("{" + k + "}", vars[k]); });
+    Object.keys(vars || {}).forEach(function (k) { value = value.split("{" + k + "}").join(String(vars[k])); });
     return value;
   }
 
@@ -148,28 +150,38 @@
     $("result-title").textContent = local(comp, "name");
     $("result-model").textContent = t("model") + ": " + result.model;
 
+    const effect = function (r) { return R.effectOf(r, signals.get(r.indicator_id).polarity); };
     const counts = $("result-counts");
     counts.replaceChildren();
-    ORDER.forEach(function (j) {
-      const n = result.records.filter(function (r) { return r.judgement === j; }).length;
-      if (n) counts.append(el("span", t(j) + " · " + n, "chip chip-" + j));
+    ORDER.forEach(function (g) {
+      const n = result.records.filter(function (r) { return effect(r) === g; }).length;
+      if (n) counts.append(el("span", t(g) + " · " + n, "chip chip-" + CHIP[g]));
     });
 
     const groups = $("groups");
     groups.replaceChildren();
-    ORDER.forEach(function (j) {
-      const items = result.records.filter(function (r) { return r.judgement === j; });
+    ORDER.forEach(function (g) {
+      const items = result.records.filter(function (r) { return effect(r) === g; });
       if (!items.length) return;
       const label = el("div", null, "section-label");
-      label.append(el("span", t(j), "pill-outline"));
+      label.append(el("span", t(g), "pill-outline"));
       groups.append(label);
       items.forEach(function (r) {
         const indicator = signals.get(r.indicator_id);
-        const item = el("article", null, "point point-" + j);
+        const item = el("article", null, "point point-" + g);
         const head = el("h4");
-        head.append(el("span", j === "observed" ? "✓" : j === "counter_evidence" ? "!" : "·", "mark-icon"), local(indicator, "signal"));
+        head.append(el("span", g === "went_well" ? "✓" : g === "to_watch" ? "!" : "·", "mark-icon"), local(indicator, "signal"));
         item.append(head);
-        item.append(el("p", r.rationale, "point-text"));
+        const refused = (result.events || []).find(function (e) { return e.indicator === r.indicator_id && REFUSED.indexOf(e.code) >= 0; });
+        const missing = (result.events || []).some(function (e) { return e.indicator === r.indicator_id && e.code === "no_record"; });
+        if (refused) {
+          item.append(el("p", t("refuse_" + refused.code), "point-text"));
+          if (refused.said) item.append(el("p", t("modelSaid") + " " + refused.said, "point-id"));
+        } else if (missing) {
+          item.append(el("p", t("noRecord"), "point-text"));
+        } else {
+          item.append(el("p", r.rationale, "point-text"));
+        }
         if (r.quote) item.append(quoteBlock(r));
         item.append(el("p", r.indicator_id + " · " + t(indicator.polarity), "point-id"));
         groups.append(item);
@@ -178,7 +190,8 @@
 
     const log = $("log");
     log.replaceChildren();
-    (result.log.length ? result.log : [t("noRules")]).forEach(function (line) { log.append(el("li", line)); });
+    const lines = (result.events || []).map(function (e) { return t("ev_" + e.code, { id: e.indicator, from: e.from, to: e.to }); });
+    (lines.length ? lines : [t("noRules")]).forEach(function (line) { log.append(el("li", line)); });
 
     const marked = $("marked");
     marked.replaceChildren();
@@ -210,7 +223,7 @@
     const parsed = R.parseTranscript($("transcript").value);
     const errors = $("transcript-errors");
     errors.hidden = !parsed.errors.length;
-    errors.textContent = parsed.errors.join(" ");
+    errors.textContent = parsed.problems.map(function (p) { return t("err_" + p.code, { n: p.line }); }).join(" ");
     if (parsed.errors.length) return;
     if (!key) { setStatus(t("needKey"), true); return; }
     if (!model) { setStatus(t("needModel"), true); return; }
@@ -225,7 +238,7 @@
       const raw = await callModel(key, model, prompt);
       const scorer = { name: "open-yardstick-baseline:" + provider + ":" + model, version: "0.1-draft", kind: "llm" };
       const checked = R.applyRules(raw, comp, parsed.turns, language, DATA.taxonomy.version, scorer);
-      last = { competencyId: comp.id, turns: parsed.turns, language: language, records: checked.records, log: checked.log, prompt: prompt, raw: raw, model: P.PROVIDERS[provider].label + " · " + model };
+      last = { competencyId: comp.id, turns: parsed.turns, language: language, records: checked.records, log: checked.log, events: checked.events, prompt: prompt, raw: raw, model: P.PROVIDERS[provider].label + " · " + model };
       render(last);
       setStatus(t("done"));
       $("results").scrollIntoView({ behavior: "smooth" });

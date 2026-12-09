@@ -6,6 +6,8 @@ Open Yardstick lets a person scored by AI see the quote behind each judgement, a
 
 **Status: v0.1 (draft).** Not validated by independent experts. Published for criticism.
 
+**If you think an AI score about a person must come with evidence, star this repository.** A star helps assessors, researchers and funders find the project.
+
 | | |
 |---|---|
 | How it works, in plain words | [kovaienko.github.io/open-yardstick/demo/how-it-works.html](https://kovaienko.github.io/open-yardstick/demo/how-it-works.html) |
@@ -107,7 +109,7 @@ Background research: 130+ interviews with HR and learning leaders in 18 countrie
 
 ## How to criticise this
 
-Open an [issue](https://github.com/kovaIenko/open-yardstick/issues). Name the file and the line, and say what is wrong or missing. Criticism of the taxonomy from assessors and psychometricians is the most useful.
+Open an [issue](https://github.com/kovaIenko/open-yardstick/issues/new). Name the file and the line, and say what is wrong or missing. Criticism of the taxonomy from assessors and psychometricians is the most useful.
 
 ## Licences
 
