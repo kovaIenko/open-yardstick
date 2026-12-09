@@ -7,14 +7,18 @@
   const DATA = window.OY_DATA;
   const TEXT = window.OY_TEXT;
   const R = window.OYRules;
-  const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
-  const MODELS = "https://openrouter.ai/api/v1/models";
-  const KEY_NAME = "open-yardstick-openrouter-key";
+  const P = window.OYProviders;
+  const KEY_PREFIX = "open-yardstick-key-";
+  const PROVIDER_NAME = "open-yardstick-provider";
   const LANG_NAME = "open-yardstick-ui-language";
   const ORDER = ["observed", "counter_evidence", "not_observed", "insufficient_evidence"];
   const $ = function (id) { return document.getElementById(id); };
 
-  let ui = localStorage.getItem(LANG_NAME) || ((navigator.language || "").toLowerCase().startsWith("uk") ? "uk" : "en");
+  // First visit: the browser's language list decides. A manual switch is remembered.
+  const browserLangs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]);
+  let ui = localStorage.getItem(LANG_NAME) || (browserLangs.some(function (l) { return String(l).toLowerCase().startsWith("uk"); }) ? "uk" : "en");
+  let provider = localStorage.getItem(PROVIDER_NAME) || "openrouter";
+  if (!P.PROVIDERS[provider]) provider = "openrouter";
   let last = null;
 
   function t(key, vars) {
@@ -51,8 +55,16 @@
       $("competency").append(option);
     });
     $("competency").value = current || "c-feedback";
+    showChips();
     showCompetency();
     if (last) render(last);
+  }
+
+  function showChips() {
+    const chips = $("competency-chips");
+    if (!chips) return;
+    chips.replaceChildren();
+    DATA.taxonomy.competencies.forEach(function (c) { chips.append(el("span", local(c, "name"), "chip-outline")); });
   }
 
   function showCompetency() {
@@ -82,37 +94,43 @@
     $("status").className = isError ? "error" : "muted";
   }
 
+  function keyName() { return KEY_PREFIX + provider; }
+
   function restoreKey() {
-    const saved = localStorage.getItem(KEY_NAME) || sessionStorage.getItem(KEY_NAME);
-    if (saved) $("key").value = saved;
-    $("remember").checked = Boolean(localStorage.getItem(KEY_NAME));
+    const saved = localStorage.getItem(keyName()) || sessionStorage.getItem(keyName());
+    $("key").value = saved || "";
+    $("remember").checked = Boolean(localStorage.getItem(keyName()));
   }
 
   function storeKey() {
     const key = $("key").value.trim();
-    localStorage.removeItem(KEY_NAME);
-    sessionStorage.removeItem(KEY_NAME);
-    if (key) ($("remember").checked ? localStorage : sessionStorage).setItem(KEY_NAME, key);
+    localStorage.removeItem(keyName());
+    sessionStorage.removeItem(keyName());
+    if (key) ($("remember").checked ? localStorage : sessionStorage).setItem(keyName(), key);
+  }
+
+  function showProvider() {
+    const info = P.PROVIDERS[provider];
+    $("provider").value = provider;
+    $("key").placeholder = info.keyHint;
+    $("key-link").href = info.keyUrl;
+    $("model").value = info.defaultModel;
+    $("models").replaceChildren();
+    restoreKey();
   }
 
   async function callModel(key, model, prompt) {
-    const body = { model: model, temperature: 0, messages: [{ role: "user", content: prompt }] };
-    const send = function (payload) {
-      return fetch(ENDPOINT, {
-        method: "POST",
-        referrerPolicy: "no-referrer",
-        headers: { "Authorization": "Bearer " + key, "Content-Type": "application/json", "X-Title": "Open Yardstick demo" },
-        body: JSON.stringify(payload),
-      });
+    const send = function (strictJson) {
+      const req = P.chatRequest(provider, key, model, prompt, strictJson);
+      return fetch(req.url, req.init);
     };
-    let response = await send(Object.assign({ response_format: { type: "json_object" } }, body));
-    if (response.status === 400) response = await send(body);
-    const json = await response.json().catch(function () { return {}; });
+    let response = await send(true);
+    if (response.status === 400 && provider !== "anthropic") response = await send(false);
+    const body = await response.json().catch(function () { return {}; });
     if (!response.ok) {
-      const message = (json.error && json.error.message) || response.statusText;
-      throw new Error("OpenRouter " + response.status + ": " + message);
+      throw new Error(P.PROVIDERS[provider].label + " " + response.status + ": " + P.errorMessage(body, response.statusText));
     }
-    const content = json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
+    const content = P.readAnswer(provider, body);
     if (!content) throw new Error("The model gave an empty answer.");
     return content;
   }
@@ -148,7 +166,7 @@
       items.forEach(function (r) {
         const indicator = signals.get(r.indicator_id);
         const item = el("article", null, "point point-" + j);
-        const head = el("h3");
+        const head = el("h4");
         head.append(el("span", j === "observed" ? "✓" : j === "counter_evidence" ? "!" : "·", "mark-icon"), local(indicator, "signal"));
         item.append(head);
         item.append(el("p", r.rationale, "point-text"));
@@ -205,9 +223,9 @@
     setStatus(t("reading"));
     try {
       const raw = await callModel(key, model, prompt);
-      const scorer = { name: "open-yardstick-baseline:" + model, version: "0.1-draft", kind: "llm" };
+      const scorer = { name: "open-yardstick-baseline:" + provider + ":" + model, version: "0.1-draft", kind: "llm" };
       const checked = R.applyRules(raw, comp, parsed.turns, language, DATA.taxonomy.version, scorer);
-      last = { competencyId: comp.id, turns: parsed.turns, language: language, records: checked.records, log: checked.log, prompt: prompt, raw: raw, model: model };
+      last = { competencyId: comp.id, turns: parsed.turns, language: language, records: checked.records, log: checked.log, prompt: prompt, raw: raw, model: P.PROVIDERS[provider].label + " · " + model };
       render(last);
       setStatus(t("done"));
       $("results").scrollIntoView({ behavior: "smooth" });
@@ -240,11 +258,15 @@
   async function loadModels() {
     setStatus(t("loadingModels"));
     try {
-      const response = await fetch(MODELS, { referrerPolicy: "no-referrer" });
-      const json = await response.json();
+      const key = $("key").value.trim();
+      if (provider !== "openrouter" && !key) { setStatus(t("needKey"), true); return; }
+      const req = P.modelsRequest(provider, key);
+      const response = await fetch(req.url, req.init);
+      const body = await response.json().catch(function () { return {}; });
+      if (!response.ok) throw new Error(P.PROVIDERS[provider].label + " " + response.status + ": " + P.errorMessage(body, response.statusText));
       const list = $("models");
       list.replaceChildren();
-      (json.data || []).map(function (m) { return m.id; }).sort().forEach(function (id) {
+      P.readModels(provider, body).forEach(function (id) {
         const option = el("option");
         option.value = id;
         list.append(option);
@@ -270,14 +292,24 @@
   $("download").addEventListener("click", download);
   $("load-models").addEventListener("click", loadModels);
   $("remember").addEventListener("change", storeKey);
+  Object.keys(P.PROVIDERS).forEach(function (id) {
+    const option = el("option", P.PROVIDERS[id].label);
+    option.value = id;
+    $("provider").append(option);
+  });
+  $("provider").addEventListener("change", function () {
+    provider = $("provider").value;
+    localStorage.setItem(PROVIDER_NAME, provider);
+    showProvider();
+  });
   $("forget").addEventListener("click", function () {
-    localStorage.removeItem(KEY_NAME);
-    sessionStorage.removeItem(KEY_NAME);
+    localStorage.removeItem(keyName());
+    sessionStorage.removeItem(keyName());
     $("key").value = "";
     $("remember").checked = false;
     setStatus(t("keyDeleted"));
   });
   $("language").value = ui;
-  restoreKey();
+  showProvider();
   applyLanguage();
 })();

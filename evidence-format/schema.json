@@ -8,7 +8,7 @@
   "additionalProperties": false,
   "properties": {
     "release": { "type": "string" },
-    "synthetic": { "const": true },
+    "synthetic": { "type": "boolean", "description": "An example file of this repository must be true. The validator checks it." },
     "taxonomy_version": { "type": "string", "minLength": 1 },
     "language": { "$ref": "#/$defs/language" },
     "note": { "type": "string" },

@@ -1,0 +1,21 @@
+{
+  "name": "open-yardstick",
+  "description": "Open Yardstick: an open taxonomy and evidence format for AI assessment of conversation skills, v0.1 (draft).",
+  "owner": {
+    "name": "Ruslan Kovalenko",
+    "url": "https://github.com/kovaIenko"
+  },
+  "plugins": [
+    {
+      "name": "open-yardstick",
+      "description": "Judge a workplace conversation against the open taxonomy. No quote, no judgement.",
+      "version": "0.1.0",
+      "source": "./",
+      "category": "productivity",
+      "author": {
+        "name": "Ruslan Kovalenko",
+        "url": "https://www.linkedin.com/in/kovaienko"
+      }
+    }
+  ]
+}

@@ -127,3 +127,36 @@ def test_demo_output_passes_the_validator(tmp_path):
     path = tmp_path / "demo-output.json"
     path.write_text(json.dumps(data), encoding="utf-8")
     assert validate(path, SCHEMA, TAXONOMY) == []
+
+
+PROVIDERS = ROOT / "demo" / "providers.js"
+
+
+def _node(expr: str):
+    script = f"const P = require({json.dumps(str(PROVIDERS))}); process.stdout.write(JSON.stringify({expr}));"
+    return json.loads(subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True).stdout)
+
+
+@needs_node
+def test_every_provider_sends_the_key_in_a_header_not_the_url():
+    for provider in ("openrouter", "openai", "anthropic", "gemini"):
+        req = _node(f'P.chatRequest("{provider}", "KEY123", "m-1", "hello", true)')
+        assert "KEY123" not in req["url"], provider
+        assert any("KEY123" in v for v in req["init"]["headers"].values()), provider
+        assert req["url"].startswith(tuple(_node("P.HOSTS"))), provider
+
+
+@needs_node
+def test_anthropic_request_allows_browser_access_and_sends_no_temperature():
+    req = _node('P.chatRequest("anthropic", "k", "claude-opus-5-5", "hi", true)')
+    assert req["init"]["headers"]["anthropic-dangerous-direct-browser-access"] == "true"
+    body = json.loads(req["init"]["body"])
+    assert "temperature" not in body and body["max_tokens"] > 0
+
+
+@needs_node
+def test_answers_are_read_from_each_provider_shape():
+    assert _node('P.readAnswer("openai", {choices: [{message: {content: "A"}}]})') == "A"
+    assert _node('P.readAnswer("anthropic", {content: [{type: "thinking", thinking: ""}, {type: "text", text: "B"}]})') == "B"
+    assert _node('P.readAnswer("gemini", {candidates: [{content: {parts: [{text: "C"}, {text: "D"}]}}]})') == "CD"
+    assert _node('P.readModels("gemini", {models: [{name: "models/g-1", supportedGenerationMethods: ["generateContent"]}, {name: "models/e-1", supportedGenerationMethods: ["embedContent"]}]})') == ["g-1"]

@@ -2,7 +2,7 @@
 
 This is the taxonomy of one vendor. It is a draft for criticism.
 
-The file `competencies.yaml` lists six competencies of workplace conversation. The SoftTrainer engine reads its reports against these six today.
+`competencies.yaml` lists the six competencies that the SoftTrainer engine reports on today.
 
 ## Competency
 
@@ -15,9 +15,13 @@ An indicator is one signal that a person can show in what they say. Each indicat
 - A `positive` indicator is a move that the method asks for.
 - A `negative` indicator is a move that works against the method.
 
+## Contextual indicators
+
+A contextual indicator is a concrete result that one scenario expects, for example "name the release date that was missed". It belongs to the scenario, not to this taxonomy.
+
 ## Why an indicator must be observable in a quote
 
-A judgement about a person must point to words that the person said. If an indicator describes a trait or an intention, nobody can check it against a transcript. So each signal describes a move in speech. A reader can take the quote and decide if it shows the signal.
+A judgement about a person must point to words that the person said. Nobody can check a trait or an intention against a transcript. So each signal describes a move in speech. A reader can take the quote and decide if it shows the signal.
 
 ## Known limits
 

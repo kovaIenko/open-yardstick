@@ -1,0 +1,13 @@
+{
+  "name": "open-yardstick",
+  "description": "Open Yardstick v0.1 (draft): judge a workplace conversation against an open taxonomy. Every judgement carries the person's exact quote, and open rules check each quote. By SoftTrainer.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ruslan Kovalenko",
+    "url": "https://www.linkedin.com/in/kovaienko"
+  },
+  "homepage": "https://kovaienko.github.io/open-yardstick/demo/",
+  "repository": "https://github.com/kovaIenko/open-yardstick",
+  "license": "Apache-2.0",
+  "keywords": ["assessment", "soft-skills", "evidence", "ukrainian", "open-standard"]
+}

@@ -1,12 +1,16 @@
 # Open Yardstick
 
-Open Yardstick lets a person scored by AI see the quote behind each judgement, and lets anyone test the scorer against human experts in Ukrainian and English.
+**An open standard for evidence in AI assessment of conversation skills.**
 
-The first part works today, in draft. The second part (the reference set and the test kit) is planned work. See [ROADMAP.md](ROADMAP.md).
+Open Yardstick lets a person scored by AI see the quote behind each judgement, and lets anyone test the scorer against human experts in Ukrainian and English. The first part works today, in draft. The second part (the reference set and the test kit) is planned work: see [ROADMAP.md](ROADMAP.md).
 
-**Status: v0.1 (draft).** Not validated by independent experts. Made for criticism.
+**Status: v0.1 (draft).** Not validated by independent experts. Published for criticism.
 
-**Try it:** [the baseline demo](https://kovaienko.github.io/open-yardstick/demo/) - bring your own OpenRouter key, paste a conversation, and see every judgement with its quote.
+| | |
+|---|---|
+| How it works, in plain words | [kovaienko.github.io/open-yardstick/demo/how-it-works.html](https://kovaienko.github.io/open-yardstick/demo/how-it-works.html) |
+| Reference baseline scorer (in the browser) | [kovaienko.github.io/open-yardstick/demo](https://kovaienko.github.io/open-yardstick/demo/) |
+| Use it in Claude Code | [one command](#use-it-in-claude-code) |
 
 ## The problem
 
@@ -16,14 +20,26 @@ AI tools now score how people give feedback, set goals and handle conflict at wo
 
 **No quote, no judgement.** A scorer may say that a person showed a skill, or worked against it, only if it gives the person's exact words and where they said them. Then anyone can check the judgement against the transcript.
 
+## The model in one table
+
+| Level | What it is | Example |
+|---|---|---|
+| Competency | A stable ability that shows in different situations | Giving feedback |
+| Behavioural indicator | One observable move in speech; the unit of evidence | "The speaker describes concrete actions or words of the colleague, not traits." |
+| Contextual indicator | A concrete result that one scenario expects | "Name the release date that was missed." |
+
+Each judgement is one of four: `observed`, `counter_evidence`, `not_observed`, `insufficient_evidence`. The first two need an exact quote. A model finds and quotes the evidence; explicit rules check it. Details: [docs/how-it-works.md](docs/how-it-works.md).
+
 ## What is here today
 
 | Part | What it is |
 |---|---|
-| [Taxonomy](taxonomy/) | Six competencies of workplace conversation and 35 observable indicators, with synthetic examples in English and Ukrainian. |
+| [Taxonomy](taxonomy/) | Six competencies of workplace conversation and 35 observable indicators, in English and Ukrainian, with synthetic examples. |
 | [Evidence format](evidence-format/) | A JSON Schema for one evidence record: indicator, judgement, exact quote, quote location, rationale, scorer. Two synthetic example files. |
-| [Validator](tools/validate.py) | Checks a file against the schema and the taxonomy, and checks every quote character by character. |
-| [Baseline demo](demo/) | A browser page in Ukrainian and English. A model that you choose finds the evidence, and open rules check every quote. It runs in your browser with your own key. |
+| [Validator and rules](tools/) | `validate.py` checks a file against the schema and the taxonomy, and every quote character by character. `finalize.py` applies the open rules to a scorer's draft. |
+| [Reference baseline scorer](demo/) | A browser page in Ukrainian and English. A model from OpenRouter, OpenAI, Anthropic or Google Gemini finds the evidence with your own key, and the open rules check every quote. |
+| [Claude Code plugin](skills/) | `/open-yardstick:assess` judges a transcript file on your computer, with Claude as the scorer and the same rules. |
+| [How it works](docs/how-it-works.md) | The three levels, the four judgements, how a decision is made, and what a rule cannot catch. |
 | [How a decision is made](docs/how-a-decision-is-made.md) | The six stages of the SoftTrainer engine, the kind of model at each stage, and what each stage does. |
 | [Risk controls](docs/risk-controls.md) | Each risk, its control, and what the control cannot catch. Also the risks with no control yet. |
 | [Limitations](docs/limitations.md) | What is not validated, and the known failures of the engine. |
@@ -36,43 +52,40 @@ AI tools now score how people give feedback, set goals and handle conflict at wo
 
 ## What stays closed, and why
 
-The prompts, thresholds and code of the SoftTrainer engine stay closed. Every real conversation stays closed. [docs/open-and-closed.md](docs/open-and-closed.md) gives the reason for each closed item.
+The prompts, thresholds and code of the SoftTrainer engine stay closed. Every real conversation stays closed. [docs/open-and-closed.md](docs/open-and-closed.md) gives the reason for each closed item. Each judgement carries its quote, so you can check it without the prompts.
 
-## How it works under the hood
+## Use it
 
-In the SoftTrainer engine, models find and quote the evidence, and explicit rules check it:
+### In the browser
 
-1. Speech-to-text turns the learner's voice into text.
-2. A decision model reads each learner line and answers typed questions about it.
-3. An LLM names the parts of the task that a line states and quotes the words. A rule accepts a part only if the words are in that line.
-4. An LLM writes one card for each competency: points, quotes and a proposed level.
-5. Rules remove every point whose quote is not the learner's own words, and withhold a level that too few lines back.
-6. Rules repair the text of the report, or the person gets no report at all.
+Open [the reference baseline scorer](https://kovaienko.github.io/open-yardstick/demo/), choose a provider, paste your API key, load an example or paste a transcript (each turn starts with `L:` for the person you assess or `C:` for the counterpart), and click "Find the evidence". The key and the transcript go only from your browser to the provider that you choose. Do not paste a real conversation without the consent of the people in it.
 
-The full description, with what goes in and what comes out at each stage, is in [docs/how-a-decision-is-made.md](docs/how-a-decision-is-made.md). The demo uses one model and the same quote rule. It is not the engine.
-
-## Try it
-
-**Online:** open [kovaienko.github.io/open-yardstick/demo](https://kovaienko.github.io/open-yardstick/demo/).
-
-1. Get an API key at [openrouter.ai/keys](https://openrouter.ai/keys).
-2. Paste the key and choose a model.
-3. Load an example, or paste a transcript. Start each turn with `L:` (the person you assess) or `C:` (the counterpart).
-4. Click "Find the evidence". The page shows each judgement with its quote and every rule that acted.
-
-The key and the transcript go only from your browser to OpenRouter and to the model vendor that you choose. Do not paste a real conversation without the consent of the people in it. The cost depends on the model: see [openrouter.ai/models](https://openrouter.ai/models).
-
-**On your computer:**
+To run the same page on your computer:
 
 ```bash
-git clone https://github.com/kovaIenko/open-yardstick.git
-cd open-yardstick
-python3 -m http.server 8000 --directory demo
+git clone https://github.com/kovaIenko/open-yardstick.git && python3 -m http.server 8000 --directory open-yardstick/demo
 ```
 
 Then open `http://localhost:8000`.
 
-**Check the format and run the tests** (needs [uv](https://docs.astral.sh/uv/)):
+### Use it in Claude Code
+
+Install the plugin with one command (Claude Code 2.1.275 or later):
+
+```bash
+claude plugin install open-yardstick --marketplace kovaIenko/open-yardstick
+```
+
+Or, inside Claude Code: `/plugin install open-yardstick --marketplace kovaIenko/open-yardstick`.
+
+Then, in any folder with a transcript:
+
+- `/open-yardstick:assess conversation.txt` - Claude reads the conversation, judges each indicator of the matching competency with exact quotes, and `finalize.py` applies the open rules. You get a report and `conversation.evidence.json`.
+- `/open-yardstick:demo` - starts the browser scorer on your computer.
+
+The transcript goes to the model of your Claude Code account. The scripts need Python 3 and [uv](https://docs.astral.sh/uv/) (or `pip install jsonschema pyyaml`).
+
+### Check the format and run the tests
 
 ```bash
 uv run python tools/validate.py evidence-format/examples/*.json
@@ -98,7 +111,7 @@ Open an [issue](https://github.com/kovaIenko/open-yardstick/issues). Name the fi
 
 ## Licences
 
-- Code and schema: [Apache-2.0](LICENSE).
+- Code, schema and the Claude Code plugin: [Apache-2.0](LICENSE).
 - Taxonomy and documents: [CC BY 4.0](LICENSE-docs).
 - The Onest font in `demo/fonts/`: [SIL Open Font License 1.1](demo/fonts/OFL.txt).
 - The SoftTrainer name and wordmark are not under these licences.

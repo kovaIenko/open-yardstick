@@ -14,7 +14,7 @@ Open Yardstick publishes what you need to check a judgement about a person. It k
 | The principle: a model finds evidence, rules check it | `docs/how-a-decision-is-made.md` |
 | Each risk control and what it cannot catch | `docs/risk-controls.md` |
 | Known limits and known failures, as a summary | `docs/limitations.md` |
-| A baseline scorer that you run with your own key, and its prompt | `demo/` |
+| A reference baseline scorer that you run with your own key, its prompt and its rules | `demo/`, `tools/finalize.py`, `skills/` |
 
 ## Closed, and why
 
@@ -32,4 +32,4 @@ Open Yardstick publishes what you need to check a judgement about a person. It k
 
 ## The demo is not the engine
 
-The scorer in `demo/` is a plain single-model baseline. We wrote it for this repository, and its prompt is open. It follows the same evidence rule. It does not use the SoftTrainer prompts, thresholds or rules.
+The scorer in `demo/` and in the Claude Code plugin is a plain single-model baseline. We wrote it for this repository, and its prompt is open. It follows the same evidence rule. It does not use the SoftTrainer prompts, thresholds or rules.

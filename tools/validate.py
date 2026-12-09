@@ -80,8 +80,12 @@ def _record_errors(index: int, record: dict, data: dict, version: str, indicator
     return errors
 
 
-def validate(example_path: Path, schema_path: Path, taxonomy_path: Path) -> list[str]:
-    """Return the error messages for one example file. An empty list means valid."""
+def validate(example_path: Path, schema_path: Path, taxonomy_path: Path, allow_real: bool = False) -> list[str]:
+    """Return the error messages for one file. An empty list means valid.
+
+    An example file of this repository must be synthetic. Set ``allow_real`` to check
+    records about a real conversation, for example the output of tools/finalize.py.
+    """
     try:
         data = json.loads(Path(example_path).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -90,7 +94,7 @@ def validate(example_path: Path, schema_path: Path, taxonomy_path: Path) -> list
     version, indicators = _load_taxonomy(Path(taxonomy_path))
 
     errors: list[str] = []
-    if not isinstance(data, dict) or data.get("synthetic") is not True:
+    if not isinstance(data, dict) or (data.get("synthetic") is not True and not allow_real):
         errors.append("synthetic must be true: an example file holds only synthetic conversations")
     errors.extend(_schema_errors(data, schema))
     if not isinstance(data, dict):
@@ -104,12 +108,14 @@ def validate(example_path: Path, schema_path: Path, taxonomy_path: Path) -> list
 
 
 def main(argv: list[str]) -> int:
+    allow_real = "--allow-real" in argv
+    argv = [a for a in argv if a != "--allow-real"]
     if not argv:
-        print("usage: python tools/validate.py FILE.json [FILE.json ...]", file=sys.stderr)
+        print("usage: python tools/validate.py [--allow-real] FILE.json [FILE.json ...]", file=sys.stderr)
         return 1
     failed = False
     for name in argv:
-        errors = validate(Path(name), DEFAULT_SCHEMA, DEFAULT_TAXONOMY)
+        errors = validate(Path(name), DEFAULT_SCHEMA, DEFAULT_TAXONOMY, allow_real)
         if errors:
             failed = True
             print(f"FAIL {name}")
