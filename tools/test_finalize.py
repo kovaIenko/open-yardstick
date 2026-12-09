@@ -78,3 +78,12 @@ def test_real_conversation_needs_allow_real(tmp_path):
     path.write_text(json.dumps(out), encoding="utf-8")
     assert any("synthetic must be true" in e for e in validate(path, SCHEMA, TAXONOMY))
     assert validate(path, SCHEMA, TAXONOMY, allow_real=True) == []
+
+
+def test_rule_rationales_follow_the_language():
+    draft = _draft([{"indicator_id": "c-feedback.i03", "judgement": "observed", "turn_index": 2,
+                     "quote": "not in the transcript", "rationale": "x"}])
+    draft["language"] = "uk"
+    out, _ = finalize(draft, TAXONOMY)
+    assert _record(out, "c-feedback.i03")["rationale"].startswith("Правило:")
+    assert _record(out, "c-feedback.i01")["rationale"].startswith("Скорер не дав")

@@ -8,6 +8,13 @@
   "use strict";
 
   const JUDGEMENTS = ["observed", "counter_evidence", "not_observed", "insufficient_evidence"];
+  // The rationales that the rules write follow the language of the conversation.
+  const SAY = {
+    en: { rule: "Rule:", said: "The model said:", nothing: "nothing", noRecord: "The model gave no record for this indicator.", noRationale: "The model gave no rationale.",
+      badJudgement: "the judgement is not one of the four allowed values.", noQuote: "no quote, no judgement.", notFound: "the quote is not in any learner line, so there is no judgement." },
+    uk: { rule: "Правило:", said: "Модель казала:", nothing: "нічого", noRecord: "Модель не дала запису для цього індикатора.", noRationale: "Модель не дала пояснення.",
+      badJudgement: "судження не входить до чотирьох дозволених.", noQuote: "немає цитати - немає судження.", notFound: "цитати немає в жодній репліці людини, тому судження немає." },
+  };
   const QUOTED = ["observed", "counter_evidence"];
   const PREFIXES = [
     [/^\s*(L|learner|учень|учениця)\s*:\s*/i, "learner"],
@@ -94,6 +101,7 @@
   }
 
   function applyRules(modelText, competency, turns, language, taxonomyVersion, scorer) {
+    const say = SAY[language] || SAY.en;
     const log = [];
     const events = [];
     const note = function (code, indicator, extra) { events.push(Object.assign({ code: code, indicator: indicator }, extra || {})); };
@@ -136,20 +144,20 @@
         scorer: scorer,
       };
       if (!r) {
-        record.rationale = "The model gave no record for this indicator.";
+        record.rationale = say.noRecord;
         log.push(indicator.id + ": no record from the model. Rule: insufficient_evidence.");
         note("no_record", indicator.id);
         return record;
       }
       const rationale = String(r.rationale || "").trim();
-      record.rationale = (rationale || "The model gave no rationale.").slice(0, 400);
+      record.rationale = (rationale || say.noRationale).slice(0, 400);
       const refuse = function (why) {
-        record.rationale = ("Rule: " + why + " The model said: " + (rationale || "nothing")).slice(0, 400);
+        record.rationale = (say.rule + " " + why + " " + say.said + " " + (rationale || say.nothing)).slice(0, 400);
       };
       if (JUDGEMENTS.indexOf(r.judgement) < 0) {
         log.push(indicator.id + ": unknown judgement " + JSON.stringify(r.judgement) + ". Rule: insufficient_evidence.");
         note("unknown_judgement", indicator.id, { said: rationale });
-        refuse("the judgement is not one of the four allowed values.");
+        refuse(say.badJudgement);
         return record;
       }
       if (QUOTED.indexOf(r.judgement) < 0) {
@@ -160,14 +168,14 @@
       if (!quote.trim()) {
         log.push(indicator.id + ": " + r.judgement + " with no quote. No quote, no judgement. Rule: insufficient_evidence.");
         note("no_quote", indicator.id, { said: rationale });
-        refuse("no quote, no judgement.");
+        refuse(say.noQuote);
         return record;
       }
       const hit = findQuote(quote, r.turn_index, turns);
       if (!hit) {
         log.push(indicator.id + ": quote not found in any learner line. Rule: insufficient_evidence. Quote: " + JSON.stringify(quote));
         note("quote_not_found", indicator.id, { said: rationale, quote: quote });
-        refuse("the quote is not in any learner line, so there is no judgement.");
+        refuse(say.notFound);
         return record;
       }
       if (hit.moved) {

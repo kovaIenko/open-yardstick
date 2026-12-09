@@ -184,3 +184,14 @@ def test_rules_report_structured_events():
     )
     event = next(e for e in out["events"] if e["indicator"] == "c-feedback.i03")
     assert event["code"] == "quote_not_found" and event["said"] == "x"
+
+
+@needs_node
+def test_demo_rule_rationales_follow_the_language():
+    out = _run_rules(
+        {"records": [{"indicator_id": "c-feedback.i03", "judgement": "observed", "turn_index": 2,
+                      "quote": "not in the transcript", "rationale": "x"}]},
+        TRANSCRIPT, language="uk",
+    )
+    assert _record(out, "c-feedback.i03")["rationale"].startswith("Правило:")
+    assert _record(out, "c-feedback.i01")["rationale"].startswith("Модель не дала")

@@ -32,6 +32,18 @@ from validate import DEFAULT_SCHEMA, DEFAULT_TAXONOMY, validate
 JUDGEMENTS = ("observed", "counter_evidence", "not_observed", "insufficient_evidence")
 QUOTED = ("observed", "counter_evidence")
 
+# The rationales that the rules write follow the language of the conversation.
+SAY = {
+    "en": {"rule": "Rule:", "said": "The scorer said:", "nothing": "nothing",
+           "no_record": "The scorer gave no record for this indicator.", "no_rationale": "The scorer gave no rationale.",
+           "bad": "the judgement is not one of the four allowed values.", "no_quote": "no quote, no judgement.",
+           "not_found": "the quote is not in any learner line, so there is no judgement."},
+    "uk": {"rule": "Правило:", "said": "Скорер казав:", "nothing": "нічого",
+           "no_record": "Скорер не дав запису для цього індикатора.", "no_rationale": "Скорер не дав пояснення.",
+           "bad": "судження не входить до чотирьох дозволених.", "no_quote": "немає цитати - немає судження.",
+           "not_found": "цитати немає в жодній репліці людини, тому судження немає."},
+}
+
 
 def _find(quote: str, turn_index: object, turns: list[dict]) -> tuple[dict, bool] | None:
     def at(i: int) -> dict | None:
@@ -55,6 +67,7 @@ def finalize(draft: dict, taxonomy_path: Path) -> tuple[dict, list[str]]:
     competency = next(c for c in taxonomy["competencies"] if c["id"] == draft["competency_id"])
     turns = draft["turns"]
     language = draft["language"]
+    say = SAY.get(language, SAY["en"])
     scorer = draft.get("scorer") or {"name": "unknown", "version": "0", "kind": "llm"}
     log: list[str] = []
 
@@ -84,19 +97,19 @@ def finalize(draft: dict, taxonomy_path: Path) -> tuple[dict, list[str]]:
         }
         records.append(record)
         if r is None:
-            record["rationale"] = "The scorer gave no record for this indicator."
+            record["rationale"] = say["no_record"]
             log.append(f"{indicator['id']}: no record. Rule: insufficient_evidence.")
             continue
         said = str(r.get("rationale") or "").strip()
-        record["rationale"] = (said or "The scorer gave no rationale.")[:400]
+        record["rationale"] = (said or say["no_rationale"])[:400]
 
         def refuse(why: str) -> None:
-            record["rationale"] = f"Rule: {why} The scorer said: {said or 'nothing'}"[:400]
+            record["rationale"] = f"{say['rule']} {why} {say['said']} {said or say['nothing']}"[:400]
 
         judgement = r.get("judgement")
         if judgement not in JUDGEMENTS:
             log.append(f"{indicator['id']}: unknown judgement {judgement!r}. Rule: insufficient_evidence.")
-            refuse("the judgement is not one of the four allowed values.")
+            refuse(say["bad"])
             continue
         if judgement not in QUOTED:
             record["judgement"] = judgement
@@ -104,12 +117,12 @@ def finalize(draft: dict, taxonomy_path: Path) -> tuple[dict, list[str]]:
         quote = str(r.get("quote") or "")
         if not quote.strip():
             log.append(f"{indicator['id']}: {judgement} with no quote. Rule: insufficient_evidence.")
-            refuse("no quote, no judgement.")
+            refuse(say["no_quote"])
             continue
         hit = _find(quote, r.get("turn_index"), turns)
         if hit is None:
             log.append(f"{indicator['id']}: quote not found in any learner line. Rule: insufficient_evidence.")
-            refuse("the quote is not in any learner line, so there is no judgement.")
+            refuse(say["not_found"])
             continue
         location, moved = hit
         if moved:
