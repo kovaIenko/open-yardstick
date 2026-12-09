@@ -42,7 +42,7 @@ a { color: var(--accent); }
 .wordmark { color: var(--accent); display: inline-flex; }
 .wordmark svg { width: 150px; height: auto; }
 .nav { display: flex; gap: 32px; }
-.nav a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 0; }
+.nav a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 0; white-space: nowrap; }
 .nav a:hover { color: var(--accent); }
 .nav a[aria-current="page"] { font-weight: 600; }
 .top-actions { display: flex; align-items: center; gap: 14px; }
@@ -51,7 +51,7 @@ a { color: var(--accent); }
 .lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 
 /* Buttons */
-.btn, .btn-primary, .btn-secondary, .btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 800 16px/1.2 var(--font); border: 0; border-radius: 999px; padding: 0 26px; min-height: 52px; cursor: pointer; text-decoration: none; }
+.btn, .btn-primary, .btn-secondary, .btn-outline { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 800 16px/1.2 var(--font); border: 0; border-radius: 999px; padding: 0 26px; min-height: 52px; cursor: pointer; text-decoration: none; }
 .btn-primary, .btn { background: var(--accent); color: var(--bg); box-shadow: 0 10px 30px rgba(64, 52, 38, 0.16); }
 .btn-primary:hover, .btn:hover { background: var(--accent-deep); }
 .btn-outline { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); font-weight: 700; }
@@ -181,18 +181,8 @@ td { vertical-align: top; padding: 14px 8px; border-bottom: 1px solid var(--line
 
 [hidden] { display: none !important; }
 
-@media (max-width: 900px) {
-  h1 { font-size: 48px; }
-  .section { padding: 64px 0; }
-  .section-title { font-size: 38px; }
-  .nav { display: none; }
-  .grid2, .grid3, .split, .steps { grid-template-columns: 1fr; }
-  .foot-top { grid-template-columns: 1fr 1fr; }
-  .steps::before { display: none; }
-  .frame { padding: 22px; }
-  .cta { padding: 32px; }
-  .cta h2 { font-size: 32px; }
-}
+
+
 
 [data-gap="18"] { margin-top: 18px; }
 [data-gap="20"] { margin-top: 20px; }
@@ -203,8 +193,62 @@ td { vertical-align: top; padding: 14px 8px; border-bottom: 1px solid var(--line
 
 /* Open Yardstick wordmark; SoftTrainer appears only as the maintainer in the footer. */
 .ylogo { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); text-decoration: none; }
-.ylogo span { color: var(--ink); font-weight: 800; font-size: 21px; letter-spacing: -0.03em; }
+.ylogo span { color: var(--ink); font-weight: 800; font-size: 21px; letter-spacing: -0.03em; white-space: nowrap; }
 .ymark { width: 32px; height: 32px; flex: none; }
 .maintained { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--ink-muted); }
 .st-mark { color: var(--accent); display: inline-flex; }
 .st-mark svg { width: 96px; height: auto; }
+
+/* Responsive layout: keep these rules last so they override the base rules. */
+@media (max-width: 1000px) {
+  .grid3 { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+  .steps::before { display: none; }
+  .foot-top { grid-template-columns: repeat(4, 1fr); }
+  .foot-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  .nav { gap: 18px; }
+  .nav a[href^="https://github.com"] { display: none; }
+}
+
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  .topbar { padding: 14px 0; gap: 12px; }
+  .nav { display: none; }
+  .ylogo span { font-size: 18px; }
+  .ymark { width: 28px; height: 28px; }
+  .topbar .btn-small { min-height: 40px; padding: 0 14px; font-size: 13.5px; }
+  .hero { padding: 36px 0 40px; }
+  h1 { font-size: 40px; line-height: 1.02; letter-spacing: -0.04em; }
+  .sub { font-size: 17px; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn, .hero-actions .btn-outline { width: 100%; }
+  .chips { gap: 8px; margin-top: 28px; }
+  .chip-outline { min-height: 36px; font-size: 14px; padding: 0 14px; }
+  .section { padding: 48px 0; }
+  .section-title { font-size: 30px; }
+  .section-sub { font-size: 16px; margin-bottom: 24px; }
+  .grid2, .steps { grid-template-columns: 1fr; }
+  .frame { padding: 20px; border-radius: 16px; }
+  .card { padding: 20px; }
+  .card-head h3 { font-size: 23px; }
+  .actions .btn-secondary { flex: 1 1 auto; }
+  .btn-primary { width: 100%; }
+  .cta { padding: 28px 22px; border-radius: 20px; margin-bottom: 40px; }
+  .cta h2 { font-size: 30px; }
+  .foot { padding: 40px 0 24px; }
+  .foot-top { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .foot-bottom { flex-direction: column; align-items: flex-start; margin-top: 36px; }
+  table { font-size: 14px; }
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tr { padding: 12px 0; border-bottom: 1px solid var(--line-weak); }
+  td { border: 0; padding: 4px 0; }
+}
