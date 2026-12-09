@@ -200,3 +200,11 @@ td { vertical-align: top; padding: 14px 8px; border-bottom: 1px solid var(--line
 
 .star { width: 18px; height: 18px; flex: none; color: var(--hint); }
 .cta .btn-light .star { color: #C9A227; }
+
+/* Open Yardstick wordmark; SoftTrainer appears only as the maintainer in the footer. */
+.ylogo { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); text-decoration: none; }
+.ylogo span { color: var(--ink); font-weight: 800; font-size: 21px; letter-spacing: -0.03em; }
+.ymark { width: 32px; height: 32px; flex: none; }
+.maintained { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--ink-muted); }
+.st-mark { color: var(--accent); display: inline-flex; }
+.st-mark svg { width: 96px; height: auto; }
