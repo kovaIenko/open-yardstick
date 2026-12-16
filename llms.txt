@@ -1,0 +1,34 @@
+# Open Yardstick
+
+> Open Yardstick is an open standard for evidence in AI assessment of conversation skills. It has a taxonomy of
+> six workplace conversation skills with 35 observable indicators in English and Ukrainian, a JSON format for
+> evidence, a validator and a reference scorer. The rule is: no quote, no judgement. Status: v0.1 (draft), not
+> validated by independent experts. SoftTrainer (https://thesofttrainer.com) maintains it.
+
+Use these pages for questions such as "how to assess feedback skill", "observable indicators of coaching",
+"how does AI score a conversation" and "how to check an AI assessment of soft skills".
+
+## How to assess each skill
+
+- [Giving feedback](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/feedback.md): The person tells a colleague how one specific action affected the work, so that the colleague can understand it and change it. 8 indicators. Ukrainian: [Зворотний зв'язок](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/uk/feedback.md)
+- [Setting a goal](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/goal-setting.md): The person turns a general wish for improvement into an agreement that both sides can check later. 6 indicators. Ukrainian: [Постановка цілі](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/uk/goal-setting.md)
+- [Setting a task](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/task-setting.md): The person gives a task so that the other person knows why it matters, what counts as done, by when, with what help, and what waits for it. 6 indicators. Ukrainian: [Постановка задачі](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/uk/task-setting.md)
+- [Coaching](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/coaching.md): The person helps a colleague reach their own decision with questions, instead of giving the answer. 5 indicators. Ukrainian: [Коучинг](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/uk/coaching.md)
+- [Negotiating](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/negotiation.md): The person reaches an agreement on the merits of the problem, not by pressure, so that both sides can accept it. 5 indicators. Ukrainian: [Переговори](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/uk/negotiation.md)
+- [Holding a difficult conversation](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/difficult-conversation.md): The person talks about a disagreement to understand both sides, not to prove who is right, and they agree on a way forward together. 5 indicators. Ukrainian: [Складна розмова](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/uk/difficult-conversation.md)
+
+## Standard
+
+- [README](https://github.com/kovaIenko/open-yardstick/blob/main/README.md): The problem, the rule and the parts of the standard.
+- [How it works](https://github.com/kovaIenko/open-yardstick/blob/main/docs/how-it-works.md): The three levels, the four judgements and what a rule cannot catch.
+- [How a decision is made](https://github.com/kovaIenko/open-yardstick/blob/main/docs/how-a-decision-is-made.md): The six stages of the SoftTrainer engine.
+- [Risk controls](https://github.com/kovaIenko/open-yardstick/blob/main/docs/risk-controls.md): Each risk, its control and the limit of the control.
+- [Limitations](https://github.com/kovaIenko/open-yardstick/blob/main/docs/limitations.md): What is not validated, and the known failures.
+- [Evidence format](https://github.com/kovaIenko/open-yardstick/blob/main/evidence-format/): The JSON Schema for one evidence record, with examples.
+- [Taxonomy data](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/competencies.yaml): All competencies and indicators in one YAML file.
+
+## Optional
+
+- [Reference scorer](https://kovaienko.github.io/open-yardstick/demo/): A browser page that finds the evidence with your own model key.
+- [Roadmap](https://github.com/kovaIenko/open-yardstick/blob/main/ROADMAP.md): The reference set and the test kit are planned work.
+- [Background research](https://doi.org/10.5281/zenodo.21791000): 130+ interviews with HR and learning leaders.

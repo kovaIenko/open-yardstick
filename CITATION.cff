@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use Open Yardstick, cite it as below."
+title: "Open Yardstick: an open standard for evidence in AI assessment of conversation skills"
+version: "0.1-draft"
+date-released: "2026-12-16"
+type: dataset
+authors:
+  - family-names: Kovalenko
+    given-names: Ruslan
+    affiliation: SoftTrainer
+repository-code: "https://github.com/kovaIenko/open-yardstick"
+url: "https://kovaienko.github.io/open-yardstick/demo/how-it-works.html"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - AI assessment
+  - soft skills
+  - conversation skills
+  - evidence
+  - Ukrainian
+references:
+  - type: report
+    title: "The Soft Skills Measurement Gap"
+    authors:
+      - name: SoftTrainer
+    doi: 10.5281/zenodo.21791000

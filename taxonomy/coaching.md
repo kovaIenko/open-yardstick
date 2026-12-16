@@ -1,0 +1,43 @@
+# Coaching: how to assess this skill in a conversation
+
+**Short answer.** To assess the skill "Coaching" in a workplace conversation, look for 4 observable moves in the words of the person. Look also for 1 move that works against the skill. Give the exact quote for each judgement. This page is part of Open Yardstick v0.1 (draft), an open standard for evidence in AI assessment of conversation skills.
+
+| | |
+|---|---|
+| Skill | Coaching |
+| Definition | The person helps a colleague reach their own decision with questions, instead of giving the answer. |
+| Method | Coaching questions (own assessment, gap, options, commitment) |
+| Status | v0.1 (draft). Independent experts have not reviewed it yet. |
+
+## What to look for
+
+| ID | The person does this | Example (synthetic) |
+|---|---|---|
+| `c-coaching.i01` | The speaker asks for the other person's own view of the situation before giving any verdict. | How do you rate the onboarding of the two new people so far? |
+| `c-coaching.i02` | The speaker helps to name what exactly is missing between the current state and the expected state. | What is the difference between where they are now and where you want them in a month? |
+| `c-coaching.i03` | The speaker asks for more than one way forward before one is chosen. | What else could you try, apart from more meetings? |
+| `c-coaching.i04` | The speaker closes with a first step that both accept: the owner and the start date. | So what is your first step, and when do you start? |
+
+## What works against the skill
+
+| ID | The person does this | Example (synthetic) |
+|---|---|---|
+| `c-coaching.i05` | The speaker gives the answer or the plan instead of asking the other person for theirs. | Here is what you do: give each of them a buddy and a checklist. |
+
+## How to make a judgement
+
+Each indicator gets one of four judgements: `observed`, `counter_evidence`, `not_observed` or `insufficient_evidence`. The first two need the exact words of the person and the place in the transcript. The rule is: no quote, no judgement.
+
+- [How it works](https://github.com/kovaIenko/open-yardstick/blob/main/docs/how-it-works.md)
+- [The evidence format](https://github.com/kovaIenko/open-yardstick/blob/main/evidence-format/)
+- [Try the reference scorer in the browser](https://kovaienko.github.io/open-yardstick/demo/)
+
+## Use and cite
+
+The source of this page is [`taxonomy/competencies.yaml`](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/competencies.yaml). The licence is CC BY 4.0.
+
+Cite it as: Open Yardstick v0.1 (draft), taxonomy of workplace conversation skills. SoftTrainer, 2026. https://github.com/kovaIenko/open-yardstick
+
+Ukrainian: [Коучинг](uk/coaching.md)
+
+<!-- This page comes from `tools/build_pages.py`. Do not edit it by hand. -->
