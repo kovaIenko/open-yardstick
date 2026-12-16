@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use Open Yardstick, cite it as below."
 title: "Open Yardstick: an open standard for evidence in AI assessment of conversation skills"
-version: "0.1.2-draft"
+version: "0.1.3-draft"
 date-released: "2026-12-16"
 authors:
   - family-names: Kovalenko
@@ -9,9 +9,8 @@ authors:
     affiliation: SoftTrainer
 repository-code: "https://github.com/kovaIenko/open-yardstick"
 url: "https://kovaienko.github.io/open-yardstick/demo/how-it-works.html"
-license:
-  - Apache-2.0
-  - CC-BY-4.0
+# Zenodo accepts one licence here. The taxonomy and the documents are CC BY 4.0: see LICENSE-docs.
+license: Apache-2.0
 keywords:
   - AI assessment
   - soft skills
