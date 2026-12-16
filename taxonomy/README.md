@@ -4,6 +4,8 @@ This is the taxonomy of one vendor. It is a draft for criticism.
 
 `competencies.yaml` lists the six competencies that the SoftTrainer engine reports on today.
 
+Each competency has its own page with every indicator and an example: [giving feedback](feedback.md), [setting a goal](goal-setting.md), [setting a task](task-setting.md), [coaching](coaching.md), [negotiating](negotiation.md), [holding a difficult conversation](difficult-conversation.md). The Ukrainian pages are in [uk/](uk/). `tools/build_pages.py` writes these pages from `competencies.yaml`.
+
 ## Competency
 
 A competency is one skill of conversation, for example "giving feedback". Each competency has a stable `id` (`c-<slug>`), a name and a plain definition in English and Ukrainian, and the public method that it follows, for example SBI for feedback.

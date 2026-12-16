@@ -37,6 +37,7 @@ Each judgement is one of four: `observed`, `counter_evidence`, `not_observed`, `
 | Part | What it is |
 |---|---|
 | [Taxonomy](taxonomy/) | Six competencies of workplace conversation and 35 observable indicators, in English and Ukrainian, with synthetic examples. |
+| How to assess each skill | One page for each competency, with every indicator and an example: [giving feedback](taxonomy/feedback.md), [setting a goal](taxonomy/goal-setting.md), [setting a task](taxonomy/task-setting.md), [coaching](taxonomy/coaching.md), [negotiating](taxonomy/negotiation.md), [holding a difficult conversation](taxonomy/difficult-conversation.md). In Ukrainian: [taxonomy/uk/](taxonomy/uk/). |
 | [Evidence format](evidence-format/) | A JSON Schema for one evidence record: indicator, judgement, exact quote, quote location, rationale, scorer. Two synthetic example files. |
 | [Validator and rules](tools/) | `validate.py` checks a file against the schema and the taxonomy, and every quote character by character. `finalize.py` applies the open rules to a scorer's draft. |
 | [Reference baseline scorer](demo/) | A browser page in Ukrainian and English. A model from OpenRouter, OpenAI, Anthropic or Google Gemini finds the evidence with your own key, and the open rules check every quote. |
@@ -96,6 +97,10 @@ uv run python tools/validate.py evidence-format/examples/*.json
 ```bash
 uv run pytest tools -q
 ```
+
+### For AI agents
+
+[llms.txt](llms.txt) lists each page of this repository with one line about it. `tools/build_pages.py` writes `llms.txt` and the competency pages from `taxonomy/competencies.yaml`. To cite the project, use [CITATION.cff](CITATION.cff).
 
 ## Who makes this
 
