@@ -4,6 +4,8 @@
 
 Open Yardstick lets a person scored by AI see the quote behind each judgement, and lets anyone test the scorer against human experts in Ukrainian and English. The first part works today, in draft. The second part (the reference set and the test kit) is planned work: see [ROADMAP.md](ROADMAP.md).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25300229.svg)](https://doi.org/10.5281/zenodo.25300229)
+
 **Status: v0.1 (draft).** Not validated by independent experts. Published for criticism.
 
 **If you think an AI score about a person must come with evidence, star this repository.** A star helps assessors, researchers and funders find the project.
@@ -100,7 +102,7 @@ uv run pytest tools -q
 
 ### For AI agents
 
-[llms.txt](llms.txt) lists each page of this repository with one line about it. `tools/build_pages.py` writes `llms.txt` and the competency pages from `taxonomy/competencies.yaml`. To cite the project, use [CITATION.cff](CITATION.cff).
+[llms.txt](llms.txt) lists each page of this repository with one line about it. `tools/build_pages.py` writes `llms.txt` and the competency pages from `taxonomy/competencies.yaml`. To cite the project, use [CITATION.cff](CITATION.cff) or the DOI [10.5281/zenodo.25300229](https://doi.org/10.5281/zenodo.25300229). The DOI covers all versions.
 
 ## Who makes this
 

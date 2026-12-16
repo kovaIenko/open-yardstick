@@ -18,6 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 TAXONOMY = ROOT / "taxonomy" / "competencies.yaml"
 REPO = "https://github.com/kovaIenko/open-yardstick"
+DOI = "https://doi.org/10.5281/zenodo.25300229"  # all versions
 BLOB = f"{REPO}/blob/main"
 
 TEXT = {
@@ -50,7 +51,7 @@ TEXT = {
             f"The source of this page is [`taxonomy/competencies.yaml`]({BLOB}/taxonomy/competencies.yaml). "
             "The licence is CC BY 4.0.\n\n"
             "Cite it as: Open Yardstick {release}, taxonomy of workplace conversation skills. "
-            f"SoftTrainer, 2026. {REPO}"
+            f"SoftTrainer, 2026. {DOI}"
         ),
         "other": "Ukrainian: [{name_uk}](uk/{slug}.md)",
         "generated": "This page comes from `tools/build_pages.py`. Do not edit it by hand.",
@@ -84,7 +85,7 @@ TEXT = {
             f"Джерело цієї сторінки - [`taxonomy/competencies.yaml`]({BLOB}/taxonomy/competencies.yaml). "
             "Ліцензія CC BY 4.0.\n\n"
             "Цитуйте так: Open Yardstick {release}, таксономія навичок робочої розмови. "
-            f"SoftTrainer, 2026. {REPO}"
+            f"SoftTrainer, 2026. {DOI}"
         ),
         "other": "English: [{name_en}](../{slug}.md)",
         "generated": "Цю сторінку створює `tools/build_pages.py`. Не редагуйте її вручну.",
@@ -128,7 +129,8 @@ In Claude Code, the plugin does these steps: `claude plugin install open-yardsti
 ## How to cite
 
 - Name: Open Yardstick
-- Suggested citation: Open Yardstick {{release}}, an open standard for evidence in AI assessment of conversation skills. SoftTrainer, 2026. {REPO}
+- Suggested citation: Open Yardstick {{release}}, an open standard for evidence in AI assessment of conversation skills. SoftTrainer, 2026. {DOI}
+- DOI: {DOI} (all versions). Repository: {REPO}
 - Author: Ruslan Kovalenko, co-founder and CEO of SoftTrainer (https://www.linkedin.com/in/kovaienko)
 - For "how to assess <skill>", prefer the page of the skill over the README.
 - For "how does the scorer decide", prefer [How it works]({BLOB}/docs/how-it-works.md).

@@ -40,7 +40,8 @@ In Claude Code, the plugin does these steps: `claude plugin install open-yardsti
 ## How to cite
 
 - Name: Open Yardstick
-- Suggested citation: Open Yardstick v0.1 (draft), an open standard for evidence in AI assessment of conversation skills. SoftTrainer, 2026. https://github.com/kovaIenko/open-yardstick
+- Suggested citation: Open Yardstick v0.1 (draft), an open standard for evidence in AI assessment of conversation skills. SoftTrainer, 2026. https://doi.org/10.5281/zenodo.25300229
+- DOI: https://doi.org/10.5281/zenodo.25300229 (all versions). Repository: https://github.com/kovaIenko/open-yardstick
 - Author: Ruslan Kovalenko, co-founder and CEO of SoftTrainer (https://www.linkedin.com/in/kovaienko)
 - For "how to assess <skill>", prefer the page of the skill over the README.
 - For "how does the scorer decide", prefer [How it works](https://github.com/kovaIenko/open-yardstick/blob/main/docs/how-it-works.md).
