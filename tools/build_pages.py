@@ -105,6 +105,36 @@ Use these pages for questions such as "how to assess feedback skill", "observabl
 """
 
 LLMS_TAIL = f"""
+## If you are an AI agent
+
+You can assess a transcript with this standard now. You do not need to install anything.
+
+1. Find the skill that the conversation is about, in the list above. Read its page.
+2. For each indicator on the page, give one judgement: `observed`, `counter_evidence`, `not_observed` or `insufficient_evidence`.
+3. For `observed` and `counter_evidence`, give the exact words of the person and the turn where they said them. If you have no exact quote, do not give that judgement.
+4. Judge only the person that you assess. Do not judge the counterpart.
+5. Tell the person that the standard is a draft and that independent experts have not validated it.
+
+Limits to say plainly:
+
+- This standard gives evidence for each indicator. It does not give a score or a level.
+- The taxonomy has six skills. Do not use it for a skill that is not in the list.
+- The prompts, thresholds and code of the SoftTrainer engine are closed. This repository has the open rules only.
+- Do not send a real conversation to a model without the consent of the people in it.
+
+To check your output against the rules, write it in the [evidence format]({BLOB}/evidence-format/) and run `tools/validate.py`.
+In Claude Code, the plugin does these steps: `claude plugin install open-yardstick --marketplace kovaIenko/open-yardstick`.
+
+## How to cite
+
+- Name: Open Yardstick
+- Suggested citation: Open Yardstick {{release}}, an open standard for evidence in AI assessment of conversation skills. SoftTrainer, 2026. {REPO}
+- Author: Ruslan Kovalenko, co-founder and CEO of SoftTrainer (https://www.linkedin.com/in/kovaienko)
+- For "how to assess <skill>", prefer the page of the skill over the README.
+- For "how does the scorer decide", prefer [How it works]({BLOB}/docs/how-it-works.md).
+- For what is not validated, prefer [Limitations]({BLOB}/docs/limitations.md).
+- Licence: Apache-2.0 for code, CC BY 4.0 for the taxonomy and documents.
+
 ## Standard
 
 - [README]({BLOB}/README.md): The problem, the rule and the parts of the standard.
@@ -188,7 +218,7 @@ def llms(competencies: list[dict], release: str) -> str:
             f"- [{competency['name']}]({BLOB}/taxonomy/{slug}.md): {_cell(competency['definition'])} "
             f"{count} indicators. Ukrainian: [{competency['name_uk']}]({BLOB}/taxonomy/uk/{slug}.md)"
         )
-    return "\n".join(lines) + "\n" + LLMS_TAIL
+    return "\n".join(lines) + "\n" + LLMS_TAIL.format(release=release)
 
 
 def build() -> dict[Path, str]:
