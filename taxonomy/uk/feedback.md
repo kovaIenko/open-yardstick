@@ -39,7 +39,7 @@
 
 Джерело цієї сторінки - [`taxonomy/competencies.yaml`](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/competencies.yaml). Ліцензія CC BY 4.0.
 
-Цитуйте так: Open Yardstick v0.1 (draft), таксономія навичок робочої розмови. SoftTrainer, 2026. https://github.com/kovaIenko/open-yardstick
+Цитуйте так: Open Yardstick v0.1 (draft), таксономія навичок робочої розмови. SoftTrainer, 2026. https://doi.org/10.5281/zenodo.25300229
 
 English: [Giving feedback](../feedback.md)
 

@@ -7,6 +7,7 @@ authors:
   - family-names: Kovalenko
     given-names: Ruslan
     affiliation: SoftTrainer
+doi: 10.5281/zenodo.25300229
 repository-code: "https://github.com/kovaIenko/open-yardstick"
 url: "https://kovaienko.github.io/open-yardstick/demo/how-it-works.html"
 # Zenodo accepts one licence here. The taxonomy and the documents are CC BY 4.0: see LICENSE-docs.

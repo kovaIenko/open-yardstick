@@ -36,7 +36,7 @@ Each indicator gets one of four judgements: `observed`, `counter_evidence`, `not
 
 The source of this page is [`taxonomy/competencies.yaml`](https://github.com/kovaIenko/open-yardstick/blob/main/taxonomy/competencies.yaml). The licence is CC BY 4.0.
 
-Cite it as: Open Yardstick v0.1 (draft), taxonomy of workplace conversation skills. SoftTrainer, 2026. https://github.com/kovaIenko/open-yardstick
+Cite it as: Open Yardstick v0.1 (draft), taxonomy of workplace conversation skills. SoftTrainer, 2026. https://doi.org/10.5281/zenodo.25300229
 
 Ukrainian: [Складна розмова](uk/difficult-conversation.md)
 
