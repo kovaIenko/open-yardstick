@@ -1,9 +1,8 @@
 cff-version: 1.2.0
 message: "If you use Open Yardstick, cite it as below."
 title: "Open Yardstick: an open standard for evidence in AI assessment of conversation skills"
-version: "0.1-draft"
+version: "0.1.2-draft"
 date-released: "2026-12-16"
-type: dataset
 authors:
   - family-names: Kovalenko
     given-names: Ruslan
